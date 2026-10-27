@@ -4,6 +4,13 @@ A two-VM defensive security lab built to practice collecting endpoint logs, inve
 
 Four test cases were validated: an invalid-user SSH login, a baseline file modification, a custom critical-file alert, and an ordinary-file negative control. This is a foundational learning project, not a production security deployment.
 
+## Explore the project
+
+- **Custom detection:** [Critical configuration change rule](detections/critical-config-change.xml).
+- **Test record:** [Expected and observed results for all four tests](docs/test-results.md).
+- **Investigation:** [Controlled critical-file change analysis](docs/investigation.md).
+- **Evidence:** [Captured lab screenshots](screenshots/).
+
 ## Architecture
 
 The lab runs locally on an M1 Pro Mac using VMware Fusion. The monitoring server and endpoint are separate Ubuntu Server ARM64 virtual machines.
@@ -38,14 +45,22 @@ All test activity was directed at the lab endpoint. The agent was enrolled as `s
 
 ## Validated results
 
-| Test | Observed alert | Supporting evidence | Result |
-|---|---|---|---|
-| SSH login with a nonexistent username | Rule `5710`, level `5` | Expanded event contained `soc-lab-invalid` and `Failed password for invalid user` | Passed |
-| Critical-file edit before customization | Rule `550`, level `7` | Correct file path, real-time mode, changed hashes, size 0 → 29 bytes | Passed |
-| Critical-file edit after customization | Rule `100100`, level `10` | Custom description, correct path, modified event, size 29 → 60 bytes | Passed |
-| Ordinary-file edit after customization | Rule `550`, level `7` | Ordinary-file event arrived without matching rule `100100`; size 0 → 34 bytes | Passed |
+| Test | Observed alert | Supporting evidence | Result | Screenshot |
+|---|---|---|---|---|
+| SSH login with a nonexistent username | Rule `5710`, level `5` | Expanded event contained `soc-lab-invalid` and `Failed password for invalid user` | Passed | [SSH test evidence](screenshots/ssh-invalid-user-alert.png) |
+| Critical-file edit before customization | Rule `550`, level `7` | Correct file path, real-time mode, changed hashes, size 0 → 29 bytes | Passed | [Baseline file-change evidence](screenshots/file-change-alert.png) |
+| Critical-file edit after customization | Rule `100100`, level `10` | Custom description, correct path, modified event, size 29 → 60 bytes | Passed | [Custom-rule positive test](screenshots/custom-rule-positive.png) |
+| Ordinary-file edit after customization | Rule `550`, level `7` | Ordinary-file event arrived without matching rule `100100`; size 0 → 34 bytes | Passed | [Ordinary-file negative control](screenshots/custom-rule-negative-control.png) |
 
 The negative control is important because the ordinary-file change was observed by the monitoring system. An absence of a custom alert alone would not distinguish correct rule behavior from missing telemetry.
+
+## Detection evidence
+
+The positive test below shows the custom rule matching the mock critical file. The negative control shows the ordinary-file change arriving under built-in rule `550` instead.
+
+![Positive test: critical-demo.conf modification triggered rule 100100 at level 10](screenshots/custom-rule-positive.png)
+
+![Negative control: ordinary-demo.txt modification triggered built-in rule 550 at level 7](screenshots/custom-rule-negative-control.png)
 
 ## Setup approach
 
@@ -115,9 +130,9 @@ I checked newly generated events in Threat Hunting rather than expecting earlier
 - **Narrow scope:** The custom rule covers modifications to one exact path, not every configuration file or all file additions and deletions.
 - **Detection only:** No automatic containment or blocking was demonstrated.
 
-## Repository packaging
+## Repository contents
 
-The lab and the four tests are complete. Supporting evidence is being organized for this repository; the layout below is the planned structure, not a claim that every file has already been uploaded.
+The initial lab, all four tests, and the supporting evidence are documented in this repository. The current layout contains the rule, test record, investigation, and five captured screenshots.
 
 ```text
 security-homelab/
@@ -135,7 +150,9 @@ security-homelab/
     └── custom-rule-negative-control.png
 ```
 
-Passwords, private keys, credential archives, and VM images are excluded from the intended repository contents. Screenshots and documents must be reviewed before any public release.
+The [active-agent screenshot](screenshots/endpoint-active.png) records the endpoint connection milestone. The other four images support the test results above.
+
+Passwords, private keys, credential archives, and VM images are not project deliverables. Review the files and commit history before any public release; the evidence images intentionally retain lab hostnames and private IP addresses.
 
 ## Attribution
 
