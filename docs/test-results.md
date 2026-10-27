@@ -35,7 +35,7 @@ For the negative control, the observed ordinary-file alert is important: it show
 
 The custom rule raises the priority of modification events for one mock critical configuration file. It follows Wazuh's documented pattern of using built-in modification rule `550` as a parent and matching the `file` field. ([Wazuh FIM rule examples](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/fim-threat-detection-rules.html))
 
-The rule is versioned separately in this repository at `detections/critical-config-change.xml`. Its exact-path condition is `^/opt/soc-lab-watch/critical-demo\.conf$`, and its configured alert level is `10`.
+The rule is versioned separately as the [critical configuration change detection](../detections/critical-config-change.xml). Its exact-path condition is `^/opt/soc-lab-watch/critical-demo\.conf$`, and its configured alert level is `10`.
 
 This group was added separately from the existing example group in the server's local rules file. The observed custom alert demonstrates that the rule was loaded and matched the positive test.
 
@@ -49,15 +49,15 @@ This group was added separately from the existing example group in the server's 
 
 ## Captured evidence
 
-Screenshots were captured for the results below. These are the intended repository paths; screenshot uploads are being organized and are not asserted complete by this document.
+The following screenshots were captured during testing and are stored in the repository's `screenshots` folder. Each entry opens the corresponding evidence image.
 
-| Intended repository path | Evidence |
+| Screenshot | Evidence |
 |---|---|
-| `screenshots/endpoint-active.png` | Agent `001`, `soc-endpoint`, Active status |
-| `screenshots/ssh-invalid-user-alert.png` | Expanded SSH event containing the test username |
-| `screenshots/file-change-alert.png` | Expanded baseline rule `550` event for the mock critical file |
-| `screenshots/custom-rule-positive.png` | Expanded rule `100100` event for the mock critical file |
-| `screenshots/custom-rule-negative-control.png` | Expanded rule `550` event for the ordinary file |
+| [Active endpoint](../screenshots/endpoint-active.png) | Agent `001`, `soc-endpoint`, Active status |
+| [SSH invalid-user alert](../screenshots/ssh-invalid-user-alert.png) | Expanded SSH event containing the test username |
+| [Baseline file-change alert](../screenshots/file-change-alert.png) | Expanded baseline rule `550` event for the mock critical file |
+| [Custom-rule positive test](../screenshots/custom-rule-positive.png) | Expanded rule `100100` event for the mock critical file |
+| [Ordinary-file negative control](../screenshots/custom-rule-negative-control.png) | Expanded rule `550` event for the ordinary file |
 
 Review screenshots and text for credentials and personal information before any public upload. No passwords or installation credential archives belong in the repository.
 
@@ -76,3 +76,5 @@ agent.name:"soc-endpoint" AND syscheck.path:"/opt/soc-lab-watch/ordinary-demo.tx
 ```
 
 Inspect the rule that actually fired for the ordinary file rather than filtering for the expected rule in advance. When reviewing historical results, select a time range that includes the original test events.
+
+The [file-change investigation](investigation.md) explains the evidence assessment and disposition. Return to the [project overview](../README.md) for the architecture and setup.
