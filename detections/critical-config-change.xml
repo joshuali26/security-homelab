@@ -1,0 +1,8 @@
+<group name="soc_lab,">
+  <rule id="100100" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/opt/soc-lab-watch/critical-demo\.conf$</field>
+    <description>SOC lab: mock critical configuration file modified: $(file)</description>
+    <group>configuration_change,</group>
+  </rule>
+</group>
