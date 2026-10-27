@@ -26,7 +26,7 @@ The rule uses built-in parent `550` and an exact `file`-field match, following W
 | Configured level | `10` |
 | Expected description | `SOC lab: mock critical configuration file modified: /opt/soc-lab-watch/critical-demo.conf` |
 
-The rule is stored at `detections/critical-config-change.xml`. Its higher level is a lab-specific priority, not a finding of maliciousness.
+The rule is stored as the [critical configuration change detection](../detections/critical-config-change.xml). Its higher level is a lab-specific priority, not a finding of maliciousness.
 
 ## Investigation sequence
 
@@ -68,6 +68,10 @@ For an unexpected real-world alert, investigate approval, changed content, the r
 
 ## Supporting evidence
 
-Captured screenshots are intended for `screenshots/file-change-alert.png`, `screenshots/custom-rule-positive.png`, and `screenshots/custom-rule-negative-control.png`. Repository upload and review are separate steps.
+The supporting screenshots are saved in the repository. They document the baseline, positive test, and negative control:
 
-The broader record is `docs/test-results.md`. The separate SSH test is not treated as part of a malicious incident.
+- **Baseline:** [Built-in file-change alert](../screenshots/file-change-alert.png).
+- **Positive test:** [Custom critical-file alert](../screenshots/custom-rule-positive.png).
+- **Negative control:** [Ordinary-file alert](../screenshots/custom-rule-negative-control.png).
+
+The broader [four-test record](test-results.md) includes the separate SSH validation. That SSH test is not treated as part of a malicious incident.
