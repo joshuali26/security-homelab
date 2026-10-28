@@ -55,6 +55,7 @@ The following screenshots were captured during testing and are stored in the rep
 |---|---|
 | [Active endpoint](../screenshots/endpoint-active.png) | Agent `001`, `soc-endpoint`, Active status |
 | [SSH invalid-user alert](../screenshots/ssh-invalid-user-alert.png) | Expanded SSH event containing the test username |
+| [SSH rule ID and severity](../screenshots/ssh-invalid-user-rule-id.png) | Results table showing rule `5710`, level `5`, for the invalid-user SSH alerts |
 | [Baseline file-change alert](../screenshots/file-change-alert.png) | Expanded baseline rule `550` event for the mock critical file |
 | [Custom-rule positive test](../screenshots/custom-rule-positive.png) | Expanded rule `100100` event for the mock critical file |
 | [Ordinary-file negative control](../screenshots/custom-rule-negative-control.png) | Expanded rule `550` event for the ordinary file |
