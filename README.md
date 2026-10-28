@@ -9,6 +9,7 @@ Four test cases were validated: an invalid-user SSH login, a baseline file modif
 - **Custom detection:** [Critical configuration change rule](detections/critical-config-change.xml).
 - **Test record:** [Expected and observed results for all four tests](docs/test-results.md).
 - **Investigation:** [Controlled critical-file change analysis](docs/investigation.md).
+- **Vulnerability remediation:** [Brotli security-update case study](docs/brotli-security-update.md).
 - **Evidence:** [Captured lab screenshots](screenshots/).
 
 ## Architecture
