@@ -4,6 +4,8 @@ A two-VM defensive security lab built to practice collecting endpoint logs, inve
 
 Four test cases were validated: an invalid-user SSH login, a baseline file modification, a custom critical-file alert, and an ordinary-file negative control. This is a foundational learning project, not a production security deployment.
 
+I also documented a targeted Ubuntu security update and built a Python tool that summarizes exported Wazuh findings, with 17 automated tests and a sample Markdown report.
+
 ## Explore the project
 
 - **Custom detection:** [Critical configuration change rule](detections/critical-config-change.xml).
@@ -49,7 +51,7 @@ All test activity was directed at the lab endpoint. The agent was enrolled as `s
 
 | Test | Observed alert | Supporting evidence | Result | Screenshot |
 |---|---|---|---|---|
-| SSH login with a nonexistent username | Rule `5710`, level `5` | Expanded event contained `soc-lab-invalid` and `Failed password for invalid user` | Passed | [SSH test evidence](screenshots/ssh-invalid-user-alert.png) |
+| SSH login with a nonexistent username | Rule `5710`, level `5` | Expanded event contained `soc-lab-invalid` and `Failed password for invalid user` | Passed | [SSH test evidence](screenshots/ssh-invalid-user-alert.png), [Rule ID evidence](screenshots/ssh-invalid-user-rule-id.png) |
 | Critical-file edit before customization | Rule `550`, level `7` | Correct file path, real-time mode, changed hashes, size 0 → 29 bytes | Passed | [Baseline file-change evidence](screenshots/file-change-alert.png) |
 | Critical-file edit after customization | Rule `100100`, level `10` | Custom description, correct path, modified event, size 29 → 60 bytes | Passed | [Custom-rule positive test](screenshots/custom-rule-positive.png) |
 | Ordinary-file edit after customization | Rule `550`, level `7` | Ordinary-file event arrived without matching rule `100100`; size 0 → 34 bytes | Passed | [Ordinary-file negative control](screenshots/custom-rule-negative-control.png) |
@@ -134,25 +136,12 @@ I checked newly generated events in Threat Hunting rather than expecting earlier
 
 ## Repository contents
 
-The initial lab, all four tests, and the supporting evidence are documented in this repository. The current layout contains the rule, test record, investigation, and five captured screenshots.
-
-```text
-security-homelab/
-├── README.md
-├── detections/
-│   └── critical-config-change.xml
-├── docs/
-│   ├── test-results.md
-│   └── investigation.md
-└── screenshots/
-    ├── endpoint-active.png
-    ├── ssh-invalid-user-alert.png
-    ├── file-change-alert.png
-    ├── custom-rule-positive.png
-    └── custom-rule-negative-control.png
-```
-
-The [active-agent screenshot](screenshots/endpoint-active.png) records the endpoint connection milestone. The other four images support the test results above.
+- `detections/`: Custom Wazuh rule for changes to a mock critical configuration file.
+- `docs/`: Detection test results, investigation notes, the Brotli remediation case, and the Python reporting guide.
+- `screenshots/`: [Active-agent evidence](screenshots/endpoint-active.png), detection tests, and package-remediation evidence.
+- `wazuh_report.py`: Python tool for summarizing a Wazuh CSV export.
+- `tests/test_wazuh_report.py`: Automated tests for the reporting tool.
+- `reports/vulnerability-summary.md`: Sample report generated from a lab export. The raw CSV is not included.
 
 Passwords, private keys, credential archives, and VM images are not project deliverables. Review the files and commit history before any public release; the evidence images intentionally retain lab hostnames and private IP addresses.
 
