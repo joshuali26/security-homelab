@@ -89,6 +89,8 @@ systemctl is-active wazuh-agent
 
 APT displayed `Listing... Done` without any package entries, and the Wazuh agent service returned `active`. The installation's post-update checks also reported no services requiring restart and no user sessions running outdated binaries; no reboot was performed as part of this recorded change.
 
+On December 4, 2026, Wazuh’s software inventory showed `libbrotli1` at `1.1.0-2ubuntu0.1` on `soc-endpoint`, matching the version verified locally on Ubuntu.
+
 ## Evidence
 
 | Screenshot | What it establishes |
@@ -102,10 +104,10 @@ APT displayed `Listing... Done` without any package entries, and the Wazuh agent
 
 - **Verified outcome:** The installed package changed to the Ubuntu-documented fixed version, with before-and-after terminal evidence.
 - **Monitoring observation:** No matching Wazuh vulnerability record was observed before remediation. An alert disappearing or changing to resolved was therefore not demonstrated.
-- **Service check:** The local Wazuh agent service was active after the update. This check alone does not prove that the dashboard received a refreshed software inventory.
+- **Service and inventory checks:** The local Wazuh agent service was active after the update. A later dashboard check confirmed the updated package version in Wazuh’s software inventory, not the closure of a vulnerability alert.
 - **Package-update scope:** No pending APT upgrades were listed after this change. That does not establish that the endpoint has no remaining vulnerabilities.
 - **Kernel scope:** The installer message that the running kernel appeared up to date is not a vulnerability-free certification; this Brotli update did not patch the kernel.
 - **Testing boundary:** No exploit was run, and no successful attack, attack prevention, or comprehensive security assessment is claimed.
 - **Assistance:** The workflow and documentation were developed with AI-assisted guidance. The commands were executed in my lab, and the results above reflect the captured output.
 
-This case demonstrates a limited but complete package-remediation workflow: identify an available update, validate it against a vendor advisory, capture the initial state, apply a targeted change, and verify the installed version and local service state. Investigating why the finding was not visible in Wazuh and building the Python reporting component remain separate follow-up tasks.
+This case demonstrates a limited but complete package-remediation workflow: identify an available update, validate it against a vendor advisory, capture the initial state, apply a targeted change, and verify the installed version and local service state.
