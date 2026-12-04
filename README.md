@@ -10,6 +10,7 @@ Four test cases were validated: an invalid-user SSH login, a baseline file modif
 - **Test record:** [Expected and observed results for all four tests](docs/test-results.md).
 - **Investigation:** [Controlled critical-file change analysis](docs/investigation.md).
 - **Vulnerability remediation:** [Brotli security-update case study](docs/brotli-security-update.md).
+- **Python reporting:** [Wazuh CSV summary tool](docs/python-reporting.md)
 - **Evidence:** [Captured lab screenshots](screenshots/).
 
 ## Architecture
